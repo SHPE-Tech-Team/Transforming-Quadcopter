@@ -171,51 +171,54 @@ void hal_set_logging(bool logging)
 
 void hal_set_ground_motor(int side, float command)
 {
+
     // use clamp_value(command, -1.0f, 1.0f) to limit the command and then convert to pulse w/ helper func
     float lim = clamp_value(command, -1.0f, 1.0f);
     float pulse = command_to_pulse_us(lim);
     // set the pulse_left_us or pulse_right_us element for current_state based on the side
 
-    // if () {
-
-    // } else {
-
-    // }
+    if (side == SIDE_LEFT) {
+        current_state.pulse_left_us = pulse; 
+    } else if (side == SIDE_RIGHT) {
+        current_state.pulse_right_us = pulse;
+    } 
 }
 
 void hal_set_servo(int servo_number, int angle_deg)
 {
     // do data validation of servo data by making sure angles are set to max if over and set to min if under
-    if (angle_deg > 360)
-        angle_deg = 360;
-    if (angle_deg < 0)
-        angle_deg = 0;
+    if (angle_deg > 360) angle_deg = 180;
+    if (angle_deg < 0) angle_deg = 0;
     // save validated data into either current_state.servo1_deg
-    // if ()
-    // {
-    //     current_state.servo1_deg =;
-    // }
-    // else if ()
-    // {
-    //     current_state.servo2_deg = ;
-    // }
+
+    if (servo_number == 1)
+    {
+        current_state.servo1_deg = angle_deg;
+    }
+    else if (servo_number == 2)
+    {
+        current_state.servo2_deg = angle_deg;
+    }
 }
 
 void hal_set_actuator(int actuator_number, bool signal1_high)
 {
     // use actuator_number param
-    //  if ()
-    //  {
-    //      current_state.actuator1_signal1_high = ;
-    //  }
-    //  else if ()
-    //  {
-    //      current_state.actuator2_signal1_high = ;
-    //  }
+     if (actuator_number == 1)
+     {
+        current_state.actuator1_signal1_high = signal1_high;
+     }
+     else if (actuator_number == 2)
+     {
+        current_state.actuator2_signal1_high = signal1_high;
+     }
 }
 
 void hal_set_led(int red, int green, int blue)
 {
+    current_state.led_red = red;
+    current_state.led_green = green;
+    current_state.led_blue = blue;
     // set the 3 led elems for current_state
 }
 
